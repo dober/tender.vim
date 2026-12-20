@@ -73,6 +73,12 @@ function M.setup(p)
     WhichKeySeparator = { link = "Comment" },
     WhichKey = { link = "Function" },
 
+    -- Floating windows (LSP hover, diagnostics, ui2 messages): the which-key
+    -- panel. Without these, `hi clear` leaves Neovim's near-black default.
+    NormalFloat = { fg = p.text, bg = p.panel },
+    FloatBorder = { fg = p.grey2, bg = p.panel },
+    FloatTitle = { fg = p.blue1, bg = p.panel, bold = true },
+
     -- Treesitter (from estilo treesitter.yml - only non-empty overrides)
     ["@function"] = { fg = p.green1 },
     ["@keyword"] = { fg = p.blue2 },
