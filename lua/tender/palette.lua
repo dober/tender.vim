@@ -39,7 +39,7 @@ local base = {
   darker      = "#1d1d1d",
   darkest     = "#000000",
 
-  -- Completion menu, the same in every variant
+  -- Completion menu
   menu        = "#3a3a3a",
   menu_sel    = "#585858",
 
@@ -54,7 +54,7 @@ local base = {
   hint        = "#7e8294",
 }
 
-local tint_keys = { "shadow", "panel", "bg", "dark", "darker", "grey1", "grey2", "grey3" }
+local tint_keys = { "shadow", "panel", "menu", "menu_sel", "bg", "dark", "darker", "grey1", "grey2", "grey3" }
 
 local variants = {
   blue = { hue = 198 / 360, sat = 0.12 },
