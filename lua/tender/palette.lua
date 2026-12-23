@@ -11,6 +11,7 @@ local base = {
   blue3       = "#44778d",
   blue4       = "#335261",
   blue5       = "#293b44",
+  azure       = "#5fafff",
 
   green1      = "#c9d05c",
   green2      = "#9faa00",
@@ -37,6 +38,20 @@ local base = {
   dark        = "#202020",
   darker      = "#1d1d1d",
   darkest     = "#000000",
+
+  -- Completion menu, the same in every variant
+  menu        = "#3a3a3a",
+  menu_sel    = "#585858",
+
+  gold        = "#dca561",
+  match       = "#ffff00",
+  conceal     = "#a09e9e",
+
+  -- Muted diagnostics
+  error       = "#bf6b6b",
+  warn        = "#cba167",
+  info        = "#7aa6c0",
+  hint        = "#7e8294",
 }
 
 local tint_keys = { "shadow", "panel", "bg", "dark", "darker", "grey1", "grey2", "grey3" }

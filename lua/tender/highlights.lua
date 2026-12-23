@@ -12,6 +12,7 @@ function M.setup(p)
     DiffChange = { bg = p.blue5 },
     DiffDelete = { fg = p.red1, bg = p.red3 },
     DiffText = { bg = p.blue5, underline = true },
+    Conceal = { fg = p.conceal },
     ErrorMsg = { fg = p.red1, reverse = true },
     VertSplit = { fg = p.bg, bg = p.bg },
     WinSeparator = { fg = p.bg, bg = p.bg },
@@ -23,12 +24,12 @@ function M.setup(p)
     MatchParen = { fg = p.red1, bold = true },
     NonText = { fg = p.grey3 },
     Normal = { fg = p.text, bg = p.bg },
-    PMenu = { fg = p.pearl, bg = p.blue4 },
-    PMenuSel = { fg = p.blue4, bg = p.green1 },
+    Pmenu = { fg = p.azure, bg = p.menu, bold = true },
+    PmenuSel = { bg = p.menu_sel },
     PmenuSbar = { fg = p.blue4, bg = p.blue4 },
     PmenuThumb = { fg = p.green1, bg = p.green1 },
     Question = { fg = p.green1 },
-    Search = { fg = p.highlighted, underline = true, bold = true },
+    Search = { fg = p.darkest, bg = p.match },
     SpecialKey = { fg = p.grey3 },
     SpellBad = { fg = p.red1 },
     SpellLocal = { fg = p.yellow1 },
@@ -42,7 +43,7 @@ function M.setup(p)
     Title = { fg = p.blue1, bold = true },
     Visual = { bg = p.blue5, bold = true },
     VisualNOS = { bg = p.blue5, bold = true },
-    WarningMsg = { fg = p.red1 },
+    WarningMsg = { link = "DiagnosticWarn" },
     WildMenu = { fg = p.bg, bg = p.green1, bold = true },
     Comment = { fg = p.grey2 },
     Constant = { fg = p.yellow2 },
@@ -79,6 +80,9 @@ function M.setup(p)
     FloatBorder = { fg = p.grey2, bg = p.panel },
     FloatTitle = { fg = p.blue1, bg = p.panel, bold = true },
 
+    -- mini.starter
+    MiniStarterItemPrefix = { fg = p.gold, bold = true },
+
     -- Treesitter (from estilo treesitter.yml - only non-empty overrides)
     ["@function"] = { fg = p.green1 },
     ["@keyword"] = { fg = p.blue2 },
@@ -88,7 +92,6 @@ function M.setup(p)
 
     -- LSP (from estilo lsp.yml)
     ["@lsp.type.function.typescript"] = { fg = p.green1 },
-    DiagnosticFloatingError = { fg = p.gandalf },
 
     -- Diff (from estilo diff.yml - non-empty)
     diffRemoved = { fg = p.red1 },
@@ -123,6 +126,14 @@ function M.setup(p)
     markdownEscape = { fg = p.blue2 },
     markdownError = { fg = p.red1 },
   }
+
+  -- Diagnostics
+  for severity, fg in pairs({ Error = p.error, Warn = p.warn, Info = p.info, Hint = p.hint }) do
+    for _, kind in ipairs({ "", "VirtualText", "Sign", "Floating" }) do
+      highlights["Diagnostic" .. kind .. severity] = { fg = fg }
+    end
+    highlights["DiagnosticUnderline" .. severity] = { underline = true, sp = fg }
+  end
 
   return highlights
 end
