@@ -11,7 +11,6 @@ local base = {
   blue3       = "#44778d",
   blue4       = "#335261",
   blue5       = "#293b44",
-  azure       = "#5fafff",
 
   green1      = "#c9d05c",
   green2      = "#9faa00",

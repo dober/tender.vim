@@ -24,8 +24,9 @@ function M.setup(p)
     MatchParen = { fg = p.red1, bold = true },
     NonText = { fg = p.grey3 },
     Normal = { fg = p.text, bg = p.bg },
-    Pmenu = { fg = p.azure, bg = p.menu, bold = true },
-    PmenuSel = { bg = p.menu_sel },
+    Pmenu = { fg = p.pearl, bg = p.menu },
+    PmenuSel = { bg = p.menu_sel, bold = true },
+    PmenuMatch = { fg = p.blue2, bold = true },
     PmenuSbar = { fg = p.blue4, bg = p.blue4 },
     PmenuThumb = { fg = p.green1, bg = p.green1 },
     Question = { fg = p.green1 },
@@ -79,6 +80,12 @@ function M.setup(p)
     NormalFloat = { fg = p.text, bg = p.panel },
     FloatBorder = { fg = p.grey2, bg = p.panel },
     FloatTitle = { fg = p.blue1, bg = p.panel, bold = true },
+
+    -- blink.cmp, in the style of which-key: light text, blue accents
+    BlinkCmpLabelMatch = { link = "PmenuMatch" },
+    BlinkCmpKind = { fg = p.blue2 },
+    BlinkCmpMenuBorder = { fg = p.grey2, bg = p.menu },
+    BlinkCmpDocBorder = { fg = p.grey2, bg = p.panel },
 
     -- mini.starter
     MiniStarterItemPrefix = { fg = p.gold, bold = true },
